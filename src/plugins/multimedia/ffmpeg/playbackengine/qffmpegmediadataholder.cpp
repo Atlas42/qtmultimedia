@@ -279,7 +279,12 @@ loadMedia(const QUrl &mediaUrl, QIODevice *stream, const QPlaybackOptions &playb
     if (playbackOptions.playbackIntent() == QPlaybackOptions::PlaybackIntent::LowLatencyStreaming) {
         av_dict_set(dict, "fflags", "nobuffer", 0);
         av_dict_set_int(dict, "flush_packets", 1, 0);
-        qCDebug(qLcMediaDataHolder) << "Enabled low latency streaming";
+
+        av_dict_set(dict, "fflags", "+discardcorrupt", 0);
+        av_dict_set_int(dict, "analyzeduration", 0, 0);
+        av_dict_set_int(dict, "reorder_queue_size", 0, 0);
+
+        qCInfo(qLcMediaDataHolder) << "Enabled low latency streaming - PH v1";
     }
 
     // QTBUG-145590: for hls streams, we want to disable http persistent connections to allow FFmpeg

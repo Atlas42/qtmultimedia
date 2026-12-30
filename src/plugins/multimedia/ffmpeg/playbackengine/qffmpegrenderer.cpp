@@ -83,22 +83,6 @@ void Renderer::onFinalFrameReceived(PlaybackEngineObjectID sourceID)
 
 void Renderer::render(Frame frame)
 {
-    if (frame.isValid() && !checkSessionID(frame.sourceID().sessionID)) {
-        qCDebug(qLcRenderer) << "Frame session outdated. Source id:" << frame.sourceID() << "current id:" << id();
-        // else don't need to report
-        return;
-    }
-
-    const bool frameOutdated = frame.isValid() && frame.absoluteEnd() < seekPosition();
-
-    if (frameOutdated) {
-        qCDebug(qLcRenderer) << "frame outdated! absEnd:" << frame.absoluteEnd().get() << "absPts"
-                             << frame.absolutePts().get() << "seekPos:" << seekPosition().get();
-
-        Q_EMIT frameProcessed(std::move(frame));
-        return;
-    }
-
     m_sessionCtx.frames.enqueue(std::move(frame));
 
     if (m_sessionCtx.frames.size() == 1)

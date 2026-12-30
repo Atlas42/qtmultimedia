@@ -106,6 +106,8 @@ static void setupFFmpegLogger()
     if (qEnvironmentVariableIsSet("QT_FFMPEG_DEBUG")) {
         av_log_set_level(AV_LOG_DEBUG);
         UseCustomFFmpegLogger = true;
+    } else {
+        av_log_set_level(AV_LOG_FATAL);
     }
 
     av_log_set_callback(&qffmpegLogCallback);

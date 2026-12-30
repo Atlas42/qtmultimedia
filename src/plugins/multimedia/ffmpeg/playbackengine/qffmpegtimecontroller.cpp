@@ -22,8 +22,6 @@ void TimeController::setPlaybackRate(PlaybackRate playbackRate)
     if (playbackRate == m_playbackRate)
         return;
 
-    Q_ASSERT(playbackRate > 0.f);
-
     scrollTimeTillNow();
     m_playbackRate = playbackRate;
 
